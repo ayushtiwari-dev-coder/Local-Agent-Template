@@ -195,22 +195,7 @@ def enter_chat_session(conversation_id: int) -> None:
                 res = in_chat_config.update_thinking_level(pick)
                 console.print(f"\n[bold green][{res['status'].capitalize()}] {res['message']}[/bold green]")
                 continue
-            elif lowered.startswith("/research"):
-                query = user_input[len("/research") :].strip()
-                if not query:
-                    console.print("[yellow]Please provide a research topic. Example: /research quantum computing[/yellow]")
-                    continue
-                    
-                # Wrap the query in our strict Deep Research directive
-                user_input = f"""{query}
-
-[SYSTEM DIRECTIVE: DEEP RESEARCH MODE ENGAGED]
-You must act as an exhaustive research analyst.
-1. You MUST use the `web_researcher` tool to search for information.
-2. You MUST use the `web_researcher` tool with action="read" to extract full text from at least 3 to 5 highly relevant URLs.
-3. You MUST cross-reference the data.
-4. At the very end of your final response, you MUST include a "Sources" section listing all URLs you read."""
-
+            
             # Dispatch to Agent
             reset_execution_counters()
             print() # Spacer

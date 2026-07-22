@@ -32,17 +32,16 @@ line2'"}</function>
     assert "\\n" in tool_call.function.arguments
 
 
+
 def test_salvage_hallucinated_list():
-    """Edge Case: Restructures list data if the model fails to wrap it inside the dictionary container."""
-    broken_llama_output = """
-<function=write_files>[{"path": "test.py", "content": "print(1)"}]</function>
-"""
+    """Edge Case: Restructures raw list data into a generic arguments dictionary container."""
+    broken_llama_output = """ <function=write_files>[{"path": "test.py", "content": "print(1)"}]</function> """
     stream = salvage_groq_failed_generation_stream(broken_llama_output)
     assert stream is not None
 
     tool_call = stream[0].choices[0].delta.tool_calls[0]
-    assert '"files":' in tool_call.function.arguments
-
+    
+    assert '"arguments":' in tool_call.function.arguments
 
 def test_salvage_complete_garbage():
     """If the LLM outputs garbage, the salvager should gracefully return it as a text chunk."""

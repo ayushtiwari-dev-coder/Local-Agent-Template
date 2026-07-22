@@ -26,7 +26,6 @@ IN_CHAT_HELP = """
   [bold yellow]/tools[/bold yellow]    - Show just the tool calls made in this conversation
   [bold yellow]/history[/bold yellow]  - Reprint the full transcript of this conversation
   [bold yellow]/search[/bold yellow]   - Search your long-term memories database
-  [bold yellow]/research[/bold yellow] - Trigger Deep Research mode for a specific topic
   [bold yellow]/clear[/bold yellow]    - Clear the terminal screen
   [bold yellow]/delete[/bold yellow]   - Delete current active conversation thread immediately
   [bold yellow]/exit[/bold yellow]     - Save and exit the agent

@@ -349,12 +349,7 @@ def salvage_groq_failed_generation_stream(failed_text: str):
         return create_error_text_chunk(f"Tool: {tool_name}\nBroken Args: {raw_args}")
 
     if isinstance(args_dict, list):
-        if tool_name == "write_files":
-            args_dict = {"files": args_dict}
-        elif tool_name == "read_files":
-            args_dict = {"paths": args_dict}
-        else:
-            args_dict = {"arguments": args_dict}
+        args_dict = {"arguments": args_dict}
 
     # 2. Create a mock Groq API stream chunk for the salvaged tool
     class MockFunction:
