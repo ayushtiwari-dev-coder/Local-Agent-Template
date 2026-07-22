@@ -93,7 +93,6 @@ Local-Agent-Template/
 │   ├── menu_flows.py                # Interactive terminal menu
 │   ├── chat_loop.py                  # The actual terminal chat REPL
 │   ├── callbacks.py
-│   └── security_rules.py
 │
 ├── config_configure/
 │   └── out_chat_config.py           # CLI screens for editing config.json
@@ -106,7 +105,7 @@ Local-Agent-Template/
 │       ├── settings.py               # Typed getters/setters (max_turns, thresholds, etc.)
 │       └── models.py
 │
-└── tests/                           # ~35 test files covering nearly every module above
+└── tests/                           # ~35 test files covering nearly every module above(140 tests)
 ```
 
 ---
